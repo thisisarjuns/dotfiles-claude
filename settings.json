@@ -183,7 +183,7 @@
   },
   "statusLine": {
     "type": "command",
-    "command": "node $HOME/.claude/hud/omc-hud.mjs"
+    "command": "$HOME/.claude/statusline.sh"
   },
   "enabledPlugins": {
     "caveman@caveman": true,
