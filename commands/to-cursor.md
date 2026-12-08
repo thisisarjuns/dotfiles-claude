@@ -1,6 +1,7 @@
 ---
 description: Hand the current session's context to a Cursor agent (pick up there with /from-claude)
 argument-hint: "What the Cursor agent should do next (optional)"
+model: sonnet
 ---
 
 Write a handoff for a Cursor agent that has seen none of this conversation.

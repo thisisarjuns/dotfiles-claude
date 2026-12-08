@@ -1,3 +1,8 @@
+---
+description: Send context from this conversation to another Claude session via SendMessage
+model: haiku
+---
+
 Send context from this conversation to another Claude session via the SendMessage tool.
 
 Call ListAgents first, every time — session names change between turns, and a stale name fails to resolve.
