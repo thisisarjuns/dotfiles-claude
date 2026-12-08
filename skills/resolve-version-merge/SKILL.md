@@ -1,5 +1,6 @@
 ---
 name: resolve-version-merge
+model: sonnet
 description: Resolve a merge conflict caused by two branches claiming the same package version number. Triggers - "merge conflict", "version conflict", "same version number", "CHANGELOG conflict", "bump version to resolve merge". Works for schema packages (libs/schema), python+typescript client packages, and any package versioned via pyproject.toml or package.json. Bumps our version above theirs, keeps both CHANGELOG entry sets, bumps the (often silently auto-merged) version source files, regenerates derived/generated artifacts, and pushes.
 allowed-tools: Read, Edit, Bash, Grep
 ---

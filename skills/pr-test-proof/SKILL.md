@@ -1,5 +1,6 @@
 ---
 name: pr-test-proof
+model: sonnet
 description: >-
   Add manual test-evidence scaffolding to a GitHub pull request description,
   organized as collapsible sections under a "Tests" heading. Each section holds a

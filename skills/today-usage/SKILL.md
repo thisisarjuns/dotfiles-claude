@@ -1,5 +1,6 @@
 ---
 name: today-usage
+model: haiku
 description: Show today's Claude Code token usage and USD cost, local midnight to now. Use when the user says "today-usage", "today's usage", "how much did I spend today", "tokens today", "cost today", or asks for today's token/money spend.
 ---
 

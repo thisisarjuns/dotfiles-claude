@@ -1,5 +1,6 @@
 ---
 name: pr-assess
+model: sonnet
 description: Review PR comments interactively - fetches review comments, walks through each one with objective analysis, collects your input, makes approved changes, pushes, and marks comments as resolved.
 allowed-tools: Read, Edit, Write, Bash, Grep, Glob, Agent, AskUserQuestion
 ---

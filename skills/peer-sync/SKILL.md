@@ -1,5 +1,6 @@
 ---
 name: peer-sync
+model: sonnet
 description: Catch up on what another Claude session has done and get this session up to date. Use when the user says "get context from session X", "sync with <session>", "be up to date with <session>", "what did the other session do", or names a peer session (e.g. PROJ-123-refactor) as a source of truth. Read-only; reports conflicts with this session's own state.
 ---
 

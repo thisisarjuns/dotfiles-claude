@@ -1,5 +1,6 @@
 ---
 name: pr-deep-check
+model: sonnet
 description: "Run three independent reviews over one PR in parallel background agents - code review, ponytail over-engineering review, and simplification. Triggers on /pr-deep-check, 'deep check this PR', 'pr deep check', 'run all three reviews', or a request to code-review plus ponytail plus simplify the same PR."
 ---
 

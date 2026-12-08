@@ -1,5 +1,6 @@
 ---
 name: poll-build
+model: haiku
 description: Poll CircleCI for the latest pipeline status on the current branch and play a sound when the build completes. Use when the user pushes code and wants to be notified when CI finishes.
 ---
 
@@ -49,8 +50,10 @@ Poll CircleCI pipeline status for the current branch until it completes, then pl
 MCP tools are unavailable inside a background Bash process, so background mode uses the bundled script instead:
 
 ```bash
-~/.claude/skills/poll-build/poll.sh <branch> <repo-dir>
+~/.claude/skills/poll-build/poll.sh <branch-or-tag> <repo-dir>
 ```
+
+Pass a tag name (e.g. `v1.36.0`) to poll a tag pipeline: tag pipelines have no branch, so the MCP status tool can't see them. If the ref exists in `refs/tags/`, `poll.sh` matches on the pipeline's `vcs.tag` instead. After cutting a release, always use this path with `--bg`, never the foreground MCP flow.
 
 Run it with `run_in_background: true` and a long `timeout` (e.g. 1300000). It derives the CircleCI project slug from `git remote get-url origin`, reads `CIRCLECI_TOKEN` from `~/.claude.json` (`mcpServers.circleci-mcp-server.env`), and plays the sound itself on completion. Tail the task output file to report interim status.
 

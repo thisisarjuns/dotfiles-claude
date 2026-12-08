@@ -1,5 +1,6 @@
 ---
 name: cp
+model: haiku
 description: Copy only the paste-ready snippet from the last answer (suggested wording, command, query, ticket text) to the macOS clipboard via pbcopy. Use when the user types /cp, says "copy to my clipboard", "copy that", "cp this". Unlike built-in /copy, it copies the deliverable only, not the whole response.
 ---
 

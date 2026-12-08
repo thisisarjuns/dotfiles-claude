@@ -1,5 +1,6 @@
 ---
 name: cfl-edit
+model: sonnet
 description: Safe Confluence page edit workflow — fetch, diff, gate on user approval, apply, then verify version bump and content diff. Use when user asks to edit, update, modify, or change a Confluence page (e.g. "edit cfl page 12345", "update confluence page", "change cfl content"). Mutations only — reads stay free.
 allowed-tools: Read, Edit, Write, Bash, AskUserQuestion
 ---
@@ -87,6 +88,7 @@ Leave temp files in `/tmp/cfl-edit-*` for the session — useful for re-runs. Do
 - **Parent move**: same approval gate. Verify new `parentId` post-edit.
 - **Storage-format edit** (raw XHTML): same flow, use `--storage` flag, diff with `--raw` view.
 - **Legacy editor**: pass `--legacy` on both view+edit for lossless roundtrip.
+- **Unpublished draft** (`status: draft`, edit-v2 URL with `draftShareId`): `cfl page edit` fails with "Version number must be 1 when publishing a page for the first time". Keep it a draft: `PUT /wiki/api/v2/pages/<id>` with `{id, status:"draft", title, body:{representation:"storage", value}, version:{number:1}}`, auth = cfl config email + api_token. Verify with `GET ...?body-format=storage&get-draft=true`; Confluence adds `local-id` attrs, so compare heading/table/code counts, not bytes.
 - **Concurrent edit detected** (version jumped >1): abort, refetch, re-diff against new base, re-approve.
 - **Soft-wrapped markdown**: cfl's markdown→ADF converter joins wrapped lines with *no space* ("side effect of**reading**"). Unwrap paragraphs and list items to one line each before `cfl page edit`.
 - **Long markdown pages corrupt in cfl's converter (v1.0.27)**: a ~200-line page with ~28 inline code spans came back with sections duplicated and a raw `CFCODE2ENDC` placeholder in place of `<code>`. For any page over a few sections, render it yourself and push storage instead: `python3 -c "import markdown; print(markdown.markdown(open(f).read(), extensions=['tables','sane_lists'], tab_length=2, output_format='xhtml'))"` (add a blank line before lists that follow a paragraph, and set `<table data-layout="default">`), check well-formedness, then `cfl page edit <id> --storage --file x.xhtml`. Verify the `h2` count and order equal the source's `##` count, and grep for `CFCODE` = 0.

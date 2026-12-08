@@ -22,13 +22,23 @@ api() { curl -sS -H "Circle-Token: $TOKEN" "https://circleci.com/api/v2/$1"; }
 
 echo "polling $PROJECT @ $BRANCH"
 for i in $(seq 1 40); do
-  PID=$(api "project/$PROJECT/pipeline?branch=$BRANCH" | python3 -c "
+  if git -C "$REPO_DIR" ls-remote -q --exit-code --tags origin "refs/tags/$BRANCH" >/dev/null 2>&1; then
+    read -r PID PSTATE PERRORS <<<"$(api "project/$PROJECT/pipeline" | python3 -c "
+import json,sys
+p=[x for x in json.load(sys.stdin).get('items',[]) if x.get('vcs',{}).get('tag')=='$BRANCH']
+print(p[0]['id'], p[0]['state'], json.dumps(p[0].get('errors') or '')) if p else print('')
+")"
+  else
+    read -r PID PSTATE PERRORS <<<"$(api "project/$PROJECT/pipeline?branch=$BRANCH" | python3 -c "
 import json,sys
 p=json.load(sys.stdin).get('items',[])
-print(p[0]['id'] if p else '')
-")
+print(p[0]['id'], p[0]['state'], json.dumps(p[0].get('errors') or '')) if p else print('')
+")"
+  fi
   if [ -z "$PID" ]; then
     echo "[$(date +%H:%M:%S)] no pipeline for $BRANCH yet"
+  elif [ "$PSTATE" = "errored" ]; then
+    afplay "$SOUND_FAIL"; afplay "$SOUND_FAIL"; echo "PIPELINE ERRORED: $PERRORS"; exit 1
   else
     read -r STATUS NAMES <<<"$(api "pipeline/$PID/workflow" | python3 -c "
 import json,sys

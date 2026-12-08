@@ -1,5 +1,6 @@
 ---
 name: slack-progress-update
+model: sonnet
 description: Generate a concise, Slack-ready progress update on the current piece of work, grouped into Done / In Progress / Todo. Trigger when the user asks for a "slack update", "progress update", "status update", "what's my progress", "update for the team", "standup update", or wants to tell stakeholders where a project stands. Pulls live state from git, open PRs, ticket trackers, and active handoff docs, then writes it at a milestone level (not commit level) so non-technical readers can follow it.
 ---
 
